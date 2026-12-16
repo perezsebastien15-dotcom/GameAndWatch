@@ -15,7 +15,7 @@
   --rond:radial-gradient(circle at 38% 32%,#fff8e6,#eadfc2 55%,#a8987a);--rondInk:#1a5a59;
   --tirer:radial-gradient(circle at 38% 32%,#ffc79a,#e8742a 55%,#9a4010);--tirerInk:#4a1a04}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 30%,#2a2628,#0c0b0b);overflow:hidden;font-family:"Trebuchet MS",Arial,sans-serif}
+html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 30%,#6e6258,#3a332e);overflow:hidden;font-family:"Trebuchet MS",Arial,sans-serif}
 body{display:flex;align-items:center;justify-content:center;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .console{--sw:min(calc(100vw - 44px),calc((100dvh - 290px) / 2 * 1.7),620px);
@@ -87,9 +87,12 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch
 .card .row button.go{background:#e8742a;color:#2a0e00}
 .big{font-size:26px;font-weight:900}
 #notice .close{float:right;border:0;background:#1c1b1a;color:#e8c25a;border-radius:5px;padding:4px 10px}
+#hubRetour{position:fixed;top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));z-index:5;
+  padding:7px 14px;border-radius:6px;background:#1c1b1a;color:#e8c25a;font-weight:700;text-decoration:none;box-shadow:0 2px 4px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
+<a id="hubRetour" hidden>← Hub</a>
 <svg width="0" height="0" style="position:absolute">
   <defs>
     <linearGradient id="lcdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5cdae"/><stop offset="1" stop-color="#a6b192"/></linearGradient>

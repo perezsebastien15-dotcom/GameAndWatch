@@ -326,6 +326,7 @@ const ACT = {
   hub: () => { location.href = HUB; },
 };
 if (!HUB) document.getElementById('hubLbl').remove(); // hors du VPS, pas de hub où revenir
+if (HUB) Object.assign(document.getElementById('hubRetour'), { href: HUB, hidden: false });
 function act(a) {
   audio();
   if (PLAY[a]) { if (mode !== 'H' && notice.hidden && fin.hidden) PLAY[a](); }
