@@ -13,8 +13,10 @@ globalThis.CDP = (() => {
   });
   const round = (s) => 1 + Math.floor(s.served / 8); // « tournée » : le niveau de difficulté
   const pourTime = (s) => Math.max(0.95, 1.55 - 0.05 * round(s));
-  const patience = (s) => Math.max(7, (s.mode === 'B' ? 25 : 21) - round(s));
-  const spawnEvery = (s) => Math.max(1.2, (s.mode === 'B' ? 5.4 : 4.8) - 0.4 * round(s));
+  // Début doux, puis ça se corse à chaque tournée : plus de patience et peu de clients au départ.
+  const patience = (s) => Math.max(7, (s.mode === 'B' ? 34 : 30) - 2 * round(s));
+  const spawnEvery = (s) => Math.max(1.2, (s.mode === 'B' ? 6.4 : 5.8) - 0.4 * round(s));
+  const maxClients = (s) => Math.min(SEATS, 1 + round(s)); // 2 au comptoir à la 1re tournée, 5 dès la 4e
   const mood = (c) => Math.max(1, Math.ceil((c.wait / c.max) * 4)); // 4 = peinard, 1 = va cogner
   const points = (s, n) => { s.score += s.mode === 'B' ? n * 2 : n; };
   const stuck = (s) => s.over || s.freeze > 0;
@@ -150,7 +152,7 @@ globalThis.CDP = (() => {
     s.spawnIn -= dt;
     if (s.spawnIn <= 0) {
       const free = s.clients.flatMap((c, i) => (c ? [] : [i]));
-      if (free.length) {
+      if (free.length && SEATS - free.length < maxClients(s)) {
         const max = patience(s);
         s.clients[free[Math.floor(s.rnd() * free.length)]] = { want: s.mode === 'B' ? Math.floor(s.rnd() * 3) : 0, wait: max, max, drink: 0 };
         s.spawnIn = spawnEvery(s);
@@ -182,5 +184,5 @@ globalThis.CDP = (() => {
     else if (goal) serve(s);
   }
 
-  return { create, step, move, press, release, changeKeg, send, serve, nextBeer, bot, mood, round, wobbly, KEG, SWAP, SEATS, TRAY };
+  return { create, step, maxClients, patience, move, press, release, changeKeg, send, serve, nextBeer, bot, mood, round, wobbly, KEG, SWAP, SEATS, TRAY };
 })();

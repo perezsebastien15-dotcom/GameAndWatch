@@ -93,6 +93,14 @@ test('servir : on choisit à qui, le client du fond garde sa pinte', () => {
   assert.deepEqual([s.served, s.clients[3].drink > 0, s.clients[0].drink], [1, true, 0]);
 });
 
+test('début doux : 2 clients au comptoir à la 1re tournée, 5 dès la 4e, et la patience baisse', () => {
+  const s = G.create('A', seeded(3));
+  run(s, 30);
+  assert.ok(s.clients.filter(Boolean).length <= 2);
+  assert.equal(G.maxClients(Object.assign(G.create('A'), { served: 24 })), 5);
+  assert.ok(G.patience(s) > G.patience(Object.assign(G.create('A'), { served: 40 })));
+});
+
 test('baston : une vie ; la troisième finit la partie', () => {
   const s = calm();
   for (let n = 1; n <= 3; n++) {

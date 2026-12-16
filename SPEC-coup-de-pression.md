@@ -68,7 +68,8 @@ Valeurs déjà en place dans `game.js`.
 
 ### Clients
 - 4 humeurs, données par `mood(client)`, de 4 (peinard) à 1 (va cogner).
-- Patience : environ 20 s au départ en Game A, 24 s en Game B, plancher à 9 s.
+- Patience : 28 s à la première tournée en Game A, 32 s en Game B, puis 2 s de moins à chaque tournée, plancher à 7 s.
+- Peu de monde au début : 2 clients au comptoir au plus à la 1re tournée, un de plus à chaque tournée, les 5 places dès la 4e (`maxClients`).
 - À zéro : **baston**, une vie en moins, jeu figé 2,2 s. Les autres clients remontent ensuite à au moins 60 % de patience.
 
 ### Score et difficulté
@@ -156,7 +157,7 @@ Le hub gère déjà comptes, top 10 et notifications de record battu. **Aucun ba
 
 ## 9. Équilibrage à revoir après de vraies parties
 
-Depuis que servir est un geste, le bot ne gaspille plus de pinte sur le premier client venu : avec les anciens planchers il tenait 13 min en Game A et certaines parties ne finissaient jamais. Planchers resserrés (`patience` ≥ 7 s, `spawnEvery` ≥ 1,2 s, −0,4 s par tournée) : sur 30 parties par mode, le bot tient 5 min en Game A (2 425 points) et 6 min en Game B (5 480 points), en valeurs médianes. Le bot sert sans délai et ne se trompe jamais de bière, un humain si : à régler après essais, via `patience`, `spawnEvery` et le ×2 de `points` dans `game.js`.
+Premier essai à la manette : trop dur d'entrée (20 s de patience, jusqu'à 5 clients tout de suite). Le début est maintenant doux et la difficulté monte à chaque tournée (8 clients servis) : patience 30 s − 2 s par tournée (34 s en B), arrivées toutes les 5,8 s − 0,4 s par tournée (6,4 s en B), plancher 1,2 s, et au comptoir 1 + tournée clients au plus. Sur 30 parties par mode, le bot tient 5 min 45 en Game A (2 305 points) et 6 min 50 en Game B (4 940 points), en valeurs médianes. Le bot sert sans délai et ne se trompe jamais de bière, un humain si : à régler après essais, via `patience`, `spawnEvery`, `maxClients` et le ×2 de `points` dans `game.js`.
 
 ## 10. Hors périmètre
 
