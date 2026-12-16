@@ -1,142 +1,8 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Coup de Pression · maquette</title>
-<script src="coques.js"></script>
-<style>
-:root{--creme:#f1e5c6;--ambre:#e0a526;--ink:#151a12;--tex:linear-gradient(transparent,transparent);--tirerInk:#5a2e06}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 30%,#2a2628,#0c0b0b);overflow:hidden;font-family:"Trebuchet MS",Arial,sans-serif}
-body{display:flex;align-items:center;justify-content:center;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.console{--sw:min(calc(100vw - 44px),calc((100dvh - 290px) / 2 * 1.7),620px);
-  display:flex;flex-direction:column;width:max-content;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
-.half{position:relative;padding:8px 10px;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,0) 35%,rgba(0,0,0,.25)),var(--tex),var(--bx);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.6)}
-.top{border-radius:18px 18px 6px 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
-.bottom{border-radius:6px 6px 22px 22px;display:grid;gap:6px 8px;align-items:center;
-  grid-template-columns:auto 1fr auto;grid-template-areas:"lcd lcd lcd" "dpad . fire"}
-.hinge{height:10px;margin:0 16px;border-radius:3px;
-  background:linear-gradient(rgba(255,255,255,.18),rgba(0,0,0,.45)),repeating-linear-gradient(90deg,rgba(0,0,0,.6) 0 2px,rgba(0,0,0,.2) 2px 5px),var(--bx)}
-.screw{position:absolute;width:11px;height:11px;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#f0dfb0,#9a7630 55%,#3e2a0c);box-shadow:0 1px 1px rgba(0,0,0,.6)}
-.screw::before,.screw::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:1.6px;background:#3a280c;transform:translate(-50%,-50%) rotate(30deg)}
-.screw::after{transform:translate(-50%,-50%) rotate(120deg)}
-.tl{left:6px;top:6px}.tr{right:6px;top:6px}.bl{left:6px;bottom:6px}.br{right:6px;bottom:6px}
-.plate{display:flex;align-items:center;gap:7px;height:24px;padding:0 14px;border-radius:12px;
-  background:var(--plate);color:var(--plateInk);font-weight:900;font-size:13px;letter-spacing:.14em;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 3px rgba(0,0,0,.5)}
-.plate svg{height:18px}
-.panel{grid-area:lcd;justify-self:center;padding:8px;border-radius:10px;border:2px solid var(--liseret);
-  background:var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 4px rgba(120,80,20,.25),0 1px 2px rgba(0,0,0,.4)}
-.lcd{position:relative;width:var(--sw);aspect-ratio:340/200;border-radius:3px;background:#2b2620;padding:4px}
-.lcd svg{display:block;width:100%;height:100%;border-radius:2px}
-.lcd::after{content:"";position:absolute;inset:4px;border-radius:2px;pointer-events:none;
-  box-shadow:inset 3px 4px 10px rgba(0,0,0,.45),inset 0 0 2px rgba(0,0,0,.6)}
-.s{fill:var(--ink);stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;opacity:.05}
-.s.on{opacity:.9}
-button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none}
-.dpad{grid-area:dpad;position:relative;width:108px;height:108px}
-.dpad::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.35),rgba(0,0,0,.05) 70%,transparent 72%)}
-.dpad button{position:absolute;width:36px;height:36px;border:0;color:#9a9088;font-size:13px;
-  background:var(--btn);box-shadow:0 3px 0 #0b0606,inset 0 1px 0 rgba(255,255,255,.15)}
-.dpad .u{left:36px;top:2px;border-radius:5px 5px 0 0}.dpad .d{left:36px;top:70px;border-radius:0 0 5px 5px}
-.dpad .l{left:2px;top:36px;border-radius:5px 0 0 5px}.dpad .r{left:70px;top:36px;border-radius:0 5px 5px 0}
-.dpad i{position:absolute;left:36px;top:36px;width:36px;height:36px;background:#1e1c1b;box-shadow:0 3px 0 #0b0606}
-.dpad i::after{content:"";position:absolute;inset:11px;border-radius:50%;background:radial-gradient(#0e0d0c,#2a2725)}
-.down,.dpad button:active{transform:translateY(2px);box-shadow:0 1px 0 #0b0606!important}
-.smalls{display:flex;gap:14px;justify-content:center}
-.smalls label{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8px;font-weight:700;letter-spacing:.08em;color:var(--lbl)}
-.smalls button{width:40px;height:12px;border:0;border-radius:6px;background:var(--btn);box-shadow:0 2px 0 #050202,inset 0 1px 0 rgba(255,255,255,.15)}
-.smalls button.down{box-shadow:0 0 0 #050202!important}
-.smalls .off button{opacity:.45}
-.fire{grid-area:fire;position:relative;width:108px;height:108px}
-.fire::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.35),rgba(0,0,0,.05) 70%,transparent 72%)}
-.fire button{position:absolute;width:38px;height:38px;border-radius:50%;border:2px solid #3a1c06;padding:0;color:var(--rondInk);font-weight:900;font-size:7.5px;letter-spacing:0;
-  background:var(--rond);box-shadow:0 4px 0 #3a1c06,0 5px 7px rgba(0,0,0,.5)}
-.fire .t{left:35px;top:68px;background:var(--tirer);color:var(--tirerInk)}
-.fire .v{left:70px;top:34px}.fire .k{left:0;top:34px}.fire .b{left:35px;top:0}
-.fire button.down{transform:translateY(3px);box-shadow:0 1px 0 #3a1c06,0 2px 3px rgba(0,0,0,.5)}
-.console:not(.modeB) .fire .b{filter:saturate(.2) brightness(.6)}
-@media (min-aspect-ratio:5/4) and (min-width:760px){
-  .console{--sw:min(calc((100dvh - 152px) / 2 * 1.7),calc(100vw - 400px),720px)}
-  .bottom{grid-template-columns:1fr auto 1fr;grid-template-areas:"dpad lcd fire";padding:10px 22px}
-  .dpad{justify-self:center;transform:scale(1.15)}
-  .fire{justify-self:center;transform:scale(1.15)}
-}
-#notice{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,4,6,.75);padding:16px;z-index:9}
-#notice[hidden]{display:none}
-#notice .card{max-width:520px;max-height:92dvh;overflow:auto;background:var(--creme);color:#3a0a14;border:3px solid var(--liseret);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.4}
-#notice h2{margin:.2em 0 .4em;font-size:18px;letter-spacing:.08em}#notice h3{margin:1em 0 .3em;font-size:14px}
-#notice .grid{display:flex;flex-wrap:wrap;gap:5px}
-#notice .grid button{border:1px solid #8a6a2a;background:#fff8e4;border-radius:5px;padding:3px 7px;font-size:12px}
-#notice .grid button.j{background:var(--ambre);font-weight:700}
-#notice .close{float:right;border:0;background:var(--bx);color:#fff;border-radius:5px;padding:4px 10px}
-</style>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <linearGradient id="lcdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5cdae"/><stop offset="1" stop-color="#a6b192"/></linearGradient>
-    <pattern id="tile" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#7f8a6c"/><rect x="7" y="7" width="7" height="7" fill="#7f8a6c"/></pattern>
-    <pattern id="brick" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 .5H24M0 6.5H24M6 .5V6.5M18 6.5V12" stroke="#8d7c60" fill="none"/></pattern>
-    <g id="emb"><path d="M3 4h9l-1 14H4z M12 7h3v7h-3" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-18 9 11)"/><path d="M14 4h9l-1 14h-7z M14 7h-3v7h3" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(18 18 11)"/></g>
-  </defs>
-</svg>
-
-<main class="console" id="console">
-  <section class="half top">
-    <i class="screw tl"></i><i class="screw tr"></i>
-    <div class="plate"><svg viewBox="0 0 27 22"><use href="#emb"/></svg>COUP DE PRESSION<svg viewBox="0 0 27 22"><use href="#emb"/></svg></div>
-    <div class="panel"><div class="lcd"><svg id="lcdTop" viewBox="0 0 340 200"></svg></div></div>
-    <div class="smalls">
-      <label>GAME A<button data-a="A"></button></label>
-      <label>GAME B<button data-a="B"></button></label>
-      <label>HEURE<button data-a="H"></button></label>
-      <label id="sonLbl">SON<button data-a="son"></button></label>
-      <label>NOTICE<button data-a="notice"></button></label>
-    </div>
-  </section>
-  <div class="hinge"></div>
-  <section class="half bottom">
-    <i class="screw bl"></i><i class="screw br"></i>
-    <div class="panel"><div class="lcd"><svg id="lcdBot" viewBox="0 0 340 200"></svg></div></div>
-    <div class="dpad">
-      <button class="u" data-a="up" aria-label="Envoyer le monte-charge">▲</button>
-      <button class="l" data-a="left" aria-label="Gauche">◀</button>
-      <button class="r" data-a="right" aria-label="Droite">▶</button>
-      <button class="d" data-a="down" aria-label="Sans effet">▼</button><i></i>
-    </div>
-    <div class="fire">
-      <button class="b" data-a="beer" aria-label="Changer de bière (Game B)">BIÈRE</button>
-      <button class="k" data-a="keg" aria-label="Changer le fût">FÛT</button>
-      <button class="v" data-a="serve" aria-label="Servir">SERVIR</button>
-      <button class="t" data-a="fire" aria-label="Tirer la bière">TIRER</button>
-    </div>
-  </section>
-</main>
-
-<div id="notice" hidden><div class="card">
-  <button class="close" data-close>Fermer</button>
-  <h2>NOTICE · maquette</h2>
-  <p><b>Pouce gauche</b> : ◀ ▶ déplace le serveur, ▲ envoie le monte-charge.<br>
-  <b>Pouce droit</b>, un bouton par action : TIRER (maintenir puis relâcher entre 6 et 8, au-delà de 7 : pression parfaite), SERVIR le client devant le serveur (passer devant ne sert personne), FÛT à tapoter 5 fois quand il est vide, BIÈRE pour changer de bière (Game B).<br>
-  Clavier : ← → ↑, Espace tirer, S servir, F fût, B bière. 3 bastons = fin de partie.</p>
-  <h3>Musiques</h3><div class="grid" id="jingles"></div>
-  <h3>Bruitages</h3><div class="grid" id="sfx"></div>
-  <h3>Affichage</h3>
-  <label><input type="checkbox" id="allOn"> Allumer tous les segments (aussi via <code>?segments</code>)</label>
-</div></div>
-
-<script src="game.js"></script>
-<script>
 'use strict';
-// Maquette : coque, écrans LCD à segments et sons. Les règles viennent toutes de game.js.
+// Coup de Pression : affichage, sons, commandes (tactile, clavier, manette) et hub.
+// Aucune règle ici : tout vient de game.js (globalThis.CDP), l'interface lit l'état et appelle les actions.
+
+// ---------- Écrans LCD : chaque position est un segment dessiné une fois, allumé ou éteint ----------
 const X = [26, 82, 134, 186, 238, 290];   // positions du serveur ; places 1 à 5 = X[1..5]
 const KX = [244, 280, 316];               // fûts
 const S = (k, inner) => `<g class="s" data-k="${k}">${inner}</g>`;
@@ -273,30 +139,36 @@ function drawBot() {
 drawTop(); drawBot();
 const SEG = [...document.querySelectorAll('.s')].map((el) => [el.dataset.k, el]);
 
-// ---------- Sons : Web Audio, ondes carrées, aucun fichier ----------
-let ac = null, forced = false, son = true;
-try { son = localStorage.getItem('cdp-son') !== '0'; } catch {}
+// ---------- Réglages gardés sur l'appareil (lecture et écriture protégées : navigation privée, quota) ----------
+const store = {
+  get: (k, d) => { try { const v = localStorage.getItem('cdp.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set: (k, v) => { try { localStorage.setItem('cdp.' + k, JSON.stringify(v)); } catch {} },
+};
+let son = store.get('son', true), volume = 1, vibrations = true;
+
+// ---------- Sons : Web Audio, ondes carrées courtes, aucun fichier ----------
+let ac = null;
 function audio() {
   if (!ac) try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
   if (ac.state === 'suspended') ac.resume();
 }
 function tone(f, d, { t = 0, vol = .05, slide = 0, type = 'square' } = {}) {
-  if (!ac || (!son && !forced)) return;
+  if (!ac || !son || !volume) return;
   const o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime + t;
   o.type = type; o.frequency.setValueAtTime(f, t0);
   if (slide) o.frequency.exponentialRampToValueAtTime(slide, t0 + d);
-  g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
+  g.gain.setValueAtTime(vol * volume, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
   o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + d + .02);
 }
 const OFF = { C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 };
 const hz = (n) => 440 * 2 ** ((OFF[n[0]] + (n[1] === '#' ? 1 : 0) + 12 * (+n.at(-1) - 4)) / 12);
 function seq(notes, beat, vol = .045) { let t = 0; for (const [n, len = 1] of notes) { if (n) tone(hz(n), beat * len * .9, { t, vol }); t += beat * len; } }
 const MUS = {
-  'Thème (accueil)': () => seq([['G4'], ['C5', 2], ['C5'], ['E5', 2], ['C5'], ['G5', 3], ['E5', 2], ['C5'], ['D5', 2], ['B4'], ['G4', 3],
+  theme: () => seq([['G4'], ['C5', 2], ['C5'], ['E5', 2], ['C5'], ['G5', 3], ['E5', 2], ['C5'], ['D5', 2], ['B4'], ['G4', 3],
     ['A4', 2], ['B4'], ['C5', 2], ['D5'], ['E5', 2], ['D5'], ['C5', 3], [0, 1], ['G5'], ['E5'], ['C5'], ['C6', 3]], .1),
-  'Début de partie': () => seq([['C5'], ['E5'], ['G5'], ['C6', 2]], .08),
-  'Nouvelle tournée': () => seq([['G5'], ['A5'], ['B5'], ['D6', 3]], .07),
-  'Fin de partie': () => seq([['G4', 2], ['F#4', 2], ['F4', 2], ['E4', 5]], .15),
+  debut: () => seq([['C5'], ['E5'], ['G5'], ['C6', 2]], .08),
+  tournee: () => seq([['G5'], ['A5'], ['B5'], ['D6', 3]], .07),
+  fin: () => seq([['G4', 2], ['F#4', 2], ['F4', 2], ['E4', 5]], .15),
 };
 const SFX = {
   step: () => tone(880, .03), fall: () => tone(500, .35, { slide: 90 }), no: () => tone(140, .12), pump: () => tone(260, .05),
@@ -306,19 +178,91 @@ const SFX = {
   lift: () => tone(330, .22, { slide: 660 }), ding: () => { tone(1568, .12); tone(1175, .2, { t: .12 }); },
   load: () => { tone(740, .05); tone(988, .06, { t: .06 }); }, serve: () => { tone(1318, .05); tone(1760, .08, { t: .06 }); },
   come: () => tone(587, .05, { vol: .035 }), angry: () => { tone(220, .09); tone(196, .12, { t: .1 }); },
-  fight: () => { for (let i = 0; i < 8; i++) tone(i % 2 ? 95 : 130, .07, { t: i * .075 }); }, over: () => MUS['Fin de partie'](),
+  fight: () => { for (let i = 0; i < 8; i++) tone(i % 2 ? 95 : 130, .07, { t: i * .075 }); }, over: () => MUS.fin(),
 };
 const VIB = { fall: 120, spill: 60, fight: [80, 60, 80, 60, 200], over: 400 };
+const vibrer = (p) => { if (vibrations) try { navigator.vibrate?.(p); } catch {} };
+
+// ---------- Hub des jeux : comptes et top 10, seulement sous *.jeux.aurelsea.ovh ----------
+// Ailleurs (local, double-clic), partie anonyme et top 10 gardé sur l'appareil.
+const JEU = 'coup-de-pression';
+const HUB = /\.jeux\.aurelsea\.ovh$/.test(location.hostname) ? 'https://' + location.hostname.replace(/^[^.]+\./, '') : '';
+const compte = { pseudo: '', hubOk: false };
+async function hub(path, init = {}) {
+  const r = await fetch(`${HUB}/api/${path}`, { credentials: 'include', signal: AbortSignal.timeout(5000), ...init,
+    headers: init.body ? { 'content-type': 'application/json' } : {} });
+  if (r.status === 401) throw 401;
+  if (!r.ok) throw new Error('hub ' + r.status);
+  return r.json();
+}
+async function connecter() {
+  if (!HUB) return;
+  try {
+    const me = await hub('me');
+    compte.pseudo = String(me.pseudo ?? ''); compte.hubOk = true;
+    const r = me.settings ?? {};
+    if (typeof r.son === 'number' && r.son >= 0 && r.son <= 1) volume = r.son;
+    if (typeof r.vibrations === 'boolean') vibrations = r.vibrations;
+  } catch (e) {
+    if (e === 401) location.href = `${HUB}/#/connexion?retour=${encodeURIComponent(location.href)}`;
+    // hub en panne : on joue quand même, en local
+  }
+}
+// Top 10 : celui du hub si on y est relié, sinon celui de l'appareil. Game A et B partagent le même tableau (le ×2 de B compense).
+const topLocal = () => store.get('top', []);
+async function lireTop() {
+  if (compte.hubOk) try { return (await hub(`scores/${JEU}?board=solo`)).map((e) => ({ nom: e.pseudo ?? '?', score: e.score, date: e.date })); } catch {}
+  return topLocal().map((e) => ({ nom: 'toi', score: e.score, date: e.date }));
+}
+async function enregistrer(p) {
+  if (p.score <= 0) return '';
+  const local = [...topLocal(), { score: p.score, date: p.date }].sort((a, b) => b.score - a.score).slice(0, 10);
+  store.set('top', local);
+  if (!compte.hubOk) return HUB ? 'Hub injoignable : score gardé sur cet appareil.' : '';
+  try { await hub(`scores/${JEU}`, { method: 'POST', body: JSON.stringify({ board: 'solo', ...p }) }); return ''; }
+  catch { return 'Le score n’a pas pu partir au hub.'; }
+}
+function afficherTop(ol, liste, date) {
+  ol.replaceChildren(...(liste.length ? liste : [{ nom: '—', score: '' }]).map((e) => {
+    const li = document.createElement('li');
+    const a = document.createElement('span'), b = document.createElement('span');
+    a.textContent = e.nom; b.textContent = e.score === '' ? '' : e.score.toLocaleString('fr-FR'); // pseudos : texte, jamais du HTML
+    if (date && e.date === date) li.className = 'moi';
+    li.append(a, b); return li;
+  }));
+}
 
 // ---------- Partie ----------
-let mode = 'H', s, bm, lastRound, allOn = new URLSearchParams(location.search).has('segments');
+let mode = 'H', s, bm, lastRound, finVue = false, allOn = new URLSearchParams(location.search).has('segments');
+const consoleEl = document.getElementById('console'), notice = document.getElementById('notice'), fin = document.getElementById('fin');
 function start(m) {
-  mode = m; document.getElementById('console').classList.toggle('modeB', m === 'B'); s = CDP.create(m === 'H' ? 'A' : m); bm = {}; lastRound = 1;
-  if (m !== 'H') MUS['Début de partie']();
+  mode = m; consoleEl.classList.toggle('modeB', m === 'B');
+  s = CDP.create(m === 'H' ? 'A' : m); bm = {}; lastRound = 1; finVue = false;
+  s.date = new Date().toISOString();
+  fin.hidden = true;
+  if (m !== 'H') MUS.debut();
 }
 start('H');
 
-const blink = (hz) => (performance.now() / 1000 * hz) % 1 < .5;
+async function finDePartie(g) {
+  const p = { score: g.score, wave: CDP.round(g), duration: Math.round(g.t), date: g.date };
+  document.getElementById('finScore').textContent = p.score.toLocaleString('fr-FR');
+  document.getElementById('finTournee').textContent = p.wave;
+  const info = await enregistrer(p);
+  const top = await lireTop();
+  document.getElementById('finInfo').textContent = info || (compte.pseudo ? `Joué par ${compte.pseudo}.` : '');
+  document.getElementById('finTitre').textContent = compte.hubOk ? 'Top 10 du hub' : 'Top 10 de cet appareil';
+  afficherTop(document.getElementById('topFin'), top, p.date);
+  if (s === g) fin.hidden = false; // pas si une nouvelle partie a déjà commencé
+}
+async function ouvrirNotice() {
+  notice.hidden = false;
+  document.getElementById('topTitre').textContent = compte.hubOk ? 'Top 10 du hub' : 'Top 10 de cet appareil';
+  document.getElementById('compte').textContent = compte.pseudo ? `Connecté au hub : ${compte.pseudo}.` : HUB ? 'Hub injoignable : tu joues en local.' : 'Partie hors ligne : le top 10 reste sur cet appareil.';
+  afficherTop(document.getElementById('topNotice'), await lireTop());
+}
+
+const blink = (f) => (performance.now() / 1000 * f) % 1 < .5;
 function lit() {
   const L = new Set(), on = (k) => L.add(k);
   if (mode === 'A') on('ga'); if (mode === 'B') on('gb');
@@ -363,33 +307,28 @@ function render() {
 }
 function events() {
   if (mode !== 'H') {
-    for (const e of s.ev) { SFX[e]?.(); if (VIB[e]) try { navigator.vibrate?.(VIB[e]); } catch {} }
+    for (const e of s.ev) { SFX[e]?.(); if (VIB[e]) vibrer(VIB[e]); }
     const r = CDP.round(s);
-    if (r > lastRound) { lastRound = r; setTimeout(MUS['Nouvelle tournée'], 200); }
+    if (r > lastRound) { lastRound = r; setTimeout(MUS.tournee, 200); }
   }
   s.ev.length = 0;
 }
-let last = performance.now();
-function frame(now) {
-  const dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (mode === 'H') { CDP.bot(s, bm, dt); if (s.over) start('H'); }
-  CDP.step(s, dt);
-  events(); render();
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
 
 // ---------- Commandes ----------
-const notice = document.getElementById('notice');
 const sonLbl = document.getElementById('sonLbl');
 const showSon = () => sonLbl.classList.toggle('off', !son); showSon();
-const PLAY = { left: () => CDP.move(s, -1), right: () => CDP.move(s, 1), up: () => CDP.send(s), serve: () => CDP.serve(s), keg: () => CDP.changeKeg(s), beer: () => CDP.nextBeer(s), fire: () => CDP.press(s) };
+const PLAY = { left: () => CDP.move(s, -1), right: () => CDP.move(s, 1), up: () => CDP.send(s),
+  serve: () => CDP.serve(s), keg: () => CDP.changeKeg(s), beer: () => CDP.nextBeer(s), fire: () => CDP.press(s) };
 const ACT = {
-  A: () => start('A'), B: () => start('B'), H: () => start('H'),
-  son: () => { son = !son; try { localStorage.setItem('cdp-son', son ? '1' : '0'); } catch {} showSon(); if (son) tone(880, .05); },
-  notice: () => { notice.hidden = false; },
+  A: () => start('A'), B: () => start('B'), H: () => { start('H'); MUS.theme(); },
+  son: () => { son = !son; store.set('son', son); showSon(); if (son) tone(880, .05); },
+  notice: ouvrirNotice,
 };
-function act(a) { audio(); if (PLAY[a]) { if (mode !== 'H') PLAY[a](); } else ACT[a]?.(); }
+function act(a) {
+  audio();
+  if (PLAY[a]) { if (mode !== 'H' && notice.hidden && fin.hidden) PLAY[a](); }
+  else ACT[a]?.();
+}
 const release = () => s && CDP.release(s);
 for (const b of document.querySelectorAll('[data-a]')) {
   const a = b.dataset.a;
@@ -397,27 +336,55 @@ for (const b of document.querySelectorAll('[data-a]')) {
   const up = () => { b.classList.remove('down'); if (a === 'fire') release(); };
   b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up);
 }
-document.getElementById('console').addEventListener('contextmenu', (e) => e.preventDefault());
-const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ' ': 'fire', s: 'serve', f: 'keg', b: 'beer' };
-const btn = (a) => document.querySelector(`[data-a="${a}"]`);
+consoleEl.addEventListener('contextmenu', (e) => e.preventDefault());
+for (const o of [notice, fin]) o.addEventListener('click', (e) => { if (e.target === o || e.target.dataset.close !== undefined) o.hidden = true; });
+
+const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ' ': 'fire', s: 'serve', f: 'keg', b: 'beer' }; // pas de raccourci pour relancer : une faute de frappe effacerait la partie
+const btn = (a) => document.querySelector(`.console [data-a="${a}"]`);
+const cle = (e) => KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
 addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') notice.hidden = true;
-  const a = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (!a || !notice.hidden) return;
-  e.preventDefault(); if (e.repeat) return;
-  btn(a).classList.add('down'); act(a);
+  if (e.key === 'Escape') { notice.hidden = true; fin.hidden = true; return; }
+  const a = cle(e); if (!a || e.ctrlKey || e.metaKey || e.altKey) return;
+  e.preventDefault(); if (e.repeat) return; // un appui = un pas
+  btn(a)?.classList.add('down'); act(a);
 });
-addEventListener('keyup', (e) => { const a = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (!a) return; btn(a).classList.remove('down'); if (a === 'fire') release(); });
+addEventListener('keyup', (e) => { const a = cle(e); if (!a) return; btn(a)?.classList.remove('down'); if (a === 'fire') release(); });
 addEventListener('blur', release);
 document.addEventListener('visibilitychange', () => { if (document.hidden) release(); });
 
-// NOTICE : table des musiques et bruitages pour juger les sons de la maquette
-const board = (id, list, cls) => { const g = document.getElementById(id);
-  for (const [name, fn] of list) { const b = document.createElement('button'); b.textContent = name; if (cls) b.className = cls;
-    b.onclick = () => { audio(); forced = true; fn(); forced = false; }; g.append(b); } };
-board('jingles', Object.entries(MUS), 'j');
-board('sfx', Object.entries(SFX).filter(([k]) => k !== 'over'));
-notice.addEventListener('click', (e) => { if (e.target === notice || e.target.dataset.close !== undefined) notice.hidden = true; });
-const allBox = document.getElementById('allOn'); allBox.checked = allOn; allBox.onchange = () => { allOn = allBox.checked; };
-</script>
-</body>
-</html>
+// Manette (Gamepad API, disposition standard) : boutons en losange comme sur la console.
+// A (0) tirer, B (1) servir, X (2) fût, Y (3) bière, LB (4) Game A, RB (5) Game B, Back (8) heure, Start (9) rejouer,
+// croix (12-15) ou stick gauche (seuil 0,5). On agit sur le front d'appui : aucune répétition automatique.
+const PAD = { 0: 'fire', 1: 'serve', 2: 'keg', 3: 'beer', 4: 'A', 5: 'B', 8: 'H', 9: 'start', 12: 'up', 14: 'left', 15: 'right' };
+const avant = new Map();
+function manette() {
+  for (const p of navigator.getGamepads?.() ?? []) {
+    if (!p) continue;
+    const prev = avant.get(p.index) ?? {}, cur = {};
+    for (const [i, a] of Object.entries(PAD)) cur[a] = cur[a] || !!p.buttons[i]?.pressed;
+    const x = p.axes[0] ?? 0, y = p.axes[1] ?? 0;
+    cur.left ||= x < -.5; cur.right ||= x > .5; cur.up ||= y < -.5;
+    for (const a in cur) {
+      if (cur[a] && !prev[a]) {
+        if (a === 'start') { if (!notice.hidden) notice.hidden = true; else if (mode === 'H' || s.over) act(mode === 'B' ? 'B' : 'A'); }
+        else act(a);
+        btn(a)?.classList.add('down');
+      } else if (!cur[a] && prev[a]) { btn(a)?.classList.remove('down'); if (a === 'fire') release(); }
+    }
+    avant.set(p.index, cur);
+  }
+}
+
+// ---------- Boucle : dt plafonné, l'onglet caché met donc le jeu en pause ----------
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  manette();
+  if (mode === 'H') { CDP.bot(s, bm, dt); if (s.over) start('H'); }
+  CDP.step(s, dt);
+  events(); render();
+  if (s.over && !finVue && mode !== 'H') { finVue = true; const g = s; setTimeout(() => finDePartie(g), 1500); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+connecter();

@@ -8,9 +8,9 @@ Jeu web en simulation de console LCD pliable à double écran, façon années 80
 |---|---|---|
 | `game.js` | Toutes les règles, sans affichage, exposées dans `globalThis.CDP` + un bot | Fait, testé |
 | `game.test.mjs` | 8 tests, dont l'équilibrage au bot (`node --test`, Node ≥ 22) | Passe |
-| `index.html`, `ui.js` | Console, écrans LCD, commandes, sons, hub | **À faire** |
-| `Dockerfile`, `README.md` | Déploiement | **À faire** |
-| Dépôt `Hub` | Entrée au catalogue + icône | **À faire** |
+| `index.html`, `ui.js` | Console, écrans LCD, commandes, sons, manette, hub | Fait |
+| `Dockerfile`, `README.md` | Déploiement | Fait |
+| Dépôt `Hub` | Entrée au catalogue + icône | Fait |
 
 Contraintes : HTML/CSS/JS sans framework, sans build, sans dépendance. `game.js` reste un script classique, pour que `index.html` s'ouvre aussi d'un double-clic. Ne pas dupliquer de règle dans `ui.js` : l'affichage lit l'état et appelle les actions.
 
@@ -141,9 +141,9 @@ Le hub gère déjà comptes, top 10 et notifications de record battu. **Aucun ba
 
 ## 7. Déploiement
 
-- `Dockerfile` : serveur statique sur le port 8080, par exemple `nginxinc/nginx-unprivileged:alpine`. N'y copier que `index.html`, `ui.js`, `game.js` et l'icône.
-- À faire à la main par Seb dans Coolify : créer l'app sur le dépôt `GameAndWatch` avec le sous-domaine, ajouter `coup-de-pression` à la variable `JEUX` du hub (si elle est remplie), vérifier que `ORIGINS` autorise ce sous-domaine, puis redéployer le hub.
-- Ne pas pousser sur `main` sans accord : un push peut déclencher un déploiement.
+- `Dockerfile` : `nginxinc/nginx-unprivileged:stable-alpine`, port 8080, gzip, healthcheck. N'y sont copiés que `index.html`, `ui.js`, `game.js` et `icon.svg`.
+- Stack `jeux` du VPS (dépôt `Sebinfo/stacks`) : service `sebin-coup-de-pression`, sous-domaine `coup-de-pression.jeux.aurelsea.ovh`, `coup-de-pression` ajouté à `JEUX` du hub. `ORIGINS` couvre déjà tous les sous-domaines de `jeux.aurelsea.ovh`.
+- Livraison : `Deploiment\livrer.ps1 coup-de-pression <version>` (image poussée sur jo, version posée dans le compose), puis `deployer.ps1`.
 
 ## 8. Terminé quand
 
