@@ -323,7 +323,9 @@ const ACT = {
   A: () => start('A'), B: () => start('B'), H: () => { start('H'); MUS.theme(); },
   son: () => { son = !son; store.set('son', son); showSon(); if (son) tone(880, .05); },
   notice: ouvrirNotice,
+  hub: () => { location.href = HUB; },
 };
+if (!HUB) document.getElementById('hubLbl').remove(); // hors du VPS, pas de hub où revenir
 function act(a) {
   audio();
   if (PLAY[a]) { if (mode !== 'H' && notice.hidden && fin.hidden) PLAY[a](); }
